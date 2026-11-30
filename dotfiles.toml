@@ -136,10 +136,6 @@ dest = "~/.config/yabai/yabairc"
 src = "home/Library/Application Support/k9s/config.yaml"
 dest = "~/Library/Application Support/k9s/config.yaml"
 
-[[link]]
-src = "home/Library/LaunchAgents/com.user.docker.desktop.plist"
-dest = "~/Library/LaunchAgents/com.user.docker.desktop.plist"
-
 # `tt ui` as a login service: http://127.0.0.1:8765
 [[link]]
 src = "home/Library/LaunchAgents/com.user.toolbelt.ui.plist"
@@ -170,10 +166,6 @@ dest = "~/.tool-versions"
 src = "home/.zfunc"
 dest = "~/.zfunc"
 kind = "dir"
-
-[[link]]
-src = "home/.zprofile"
-dest = "~/.zprofile"
 
 [[link]]
 src = "home/.zshenv"

@@ -199,7 +199,8 @@ run brew install \
   eza bat gh fzf git-delta difftastic direnv beads \
   asmvik/formulae/yabai asmvik/formulae/skhd borders \
   rip2 1password-cli asdf starship tmux uv \
-  devspace kubernetes-cli teleport awscli k9s yq
+  devspace kubernetes-cli teleport awscli k9s yq \
+  colima docker docker-compose minikube
 run brew install --cask iterm2 font-monaspace
 # cask_unless_installed APP.app CASK: leave an app that is already there (put there
 # by IT or by hand) alone: brew refuses to install over it.
@@ -213,7 +214,6 @@ cask_unless_installed() {
 cask_unless_installed "Brave Browser.app" brave-browser
 cask_unless_installed "Cursor.app" cursor
 cask_unless_installed "DisplayLink Manager.app" displaylink # needs a reboot
-cask_unless_installed "Docker.app" docker-desktop
 cask_unless_installed "Slack.app" slack
 
 # ---------------------------------------------------------------------------
