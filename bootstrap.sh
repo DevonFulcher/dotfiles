@@ -200,7 +200,7 @@ run brew install \
   asmvik/formulae/yabai asmvik/formulae/skhd borders \
   rip2 1password-cli asdf starship tmux uv \
   devspace kubernetes-cli teleport awscli k9s yq \
-  colima docker docker-compose minikube
+  colima docker docker-buildx docker-compose minikube
 run brew install --cask iterm2 font-monaspace
 # cask_unless_installed APP.app CASK: leave an app that is already there (put there
 # by IT or by hand) alone: brew refuses to install over it.
