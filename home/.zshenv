@@ -8,6 +8,11 @@
 # Keep this block lightweight: `.zshenv` runs for *every* zsh invocation.
 if [[ -n "${CURSOR_AGENT-}" || -n "${CLAUDECODE-}" ]]; then
   eval "$(direnv export zsh 2>/dev/null)"
+  # direnv's own zsh hook returns early in non-interactive shells, so a `cd`
+  # inside an Agent command would not load the new directory's `.envrc`. zsh
+  # still runs `chpwd_functions` on `cd` there, so reload on every `cd`.
+  _agent_direnv_chpwd() { eval "$(direnv export zsh 2>/dev/null)" }
+  chpwd_functions+=(_agent_direnv_chpwd)
 fi
 
 # Claude Code Desktop sets CLAUDE_CODE_ENTRYPOINT=claude-desktop (vs. e.g.
