@@ -6,6 +6,12 @@ description: Follow these guidelines for authoring or reviewing Python code.
 - These rules apply to code you write or touch. Don't rewrite untouched code to match them.
 - Examples below use bare functions for brevity; in real code they usually belong on a class (see Functions and typing).
 
+## Which standard wins
+- When the repository the code lives in has its own standard for a case, follow the repository's standard over this skill. When the repository has no standard for the case, follow this skill. This applies to the code you write or touch, like the rest of these rules.
+- A repository standard is something the repository states (AGENTS.md, CLAUDE.md, contributing docs, lint or type-checker configuration) or a pattern its neighbouring code follows consistently. One odd example is not a standard.
+- Before deciding, read the repository's agent guidance and configuration, and look at several sibling files.
+- When following the repository standard means going against a rule in this skill, say so where the work is reported (final report, PR description or review reply): which skill rule, which repository standard, and where that standard is evidenced. Don't silently pick one.
+
 ## Imports and layout
 - Prefer imports at the top of files. Don't import modules mid-file unless there is a strong, explicit reason.
 - Prefer absolute imports over relative imports.
