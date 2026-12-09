@@ -73,7 +73,7 @@
       W -- human --> LOOP
       W -- AI --> N{Does it need Devon's intervention?}
       N -- yes --> LOOP
-      N -- no --> REPLY[Reply on the thread, identified as AI,<br/>link the change, and resolve it]
+      N -- no --> REPLY[Reply on the thread,<br/>link the change, and resolve it]
       LOOP([Get Devon in the loop: say what was changed,<br/>or ask with options and a recommendation])
   ```
 - `toolbelt git sync` (which `toolbelt git save` also runs) merges each parent into its children. When a parent has landed, or has been rewritten (restacked, amended or squashed), it instead replays the child's own commits onto it with `git rebase --onto` and force-pushes. On a conflict it stops with "Merge conflict while syncing", "Rebase conflict restacking" or "Rebase conflict replaying" and leaves that worktree mid-merge or mid-rebase. Resolving it is part of the task, even when it is in a child branch you did not edit: resolve it in that worktree, `git add`, and re-run `toolbelt git sync` (it continues a rebase in progress). Don't `git merge --abort` or `git rebase --abort` to get out of it, because that leaves the child's PR conflicting.

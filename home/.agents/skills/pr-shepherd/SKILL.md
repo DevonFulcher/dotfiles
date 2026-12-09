@@ -93,7 +93,7 @@ You are shepherding a single PR. You have been given its JSON data.
    5. **If it isn't clear whether it is ours**, say what you checked and what is missing instead of guessing.
    6. **Report it** in the `flake` field below.
 
-5. **Handle review threads.** Every comment you post must identify itself as AI, e.g. start with "🤖 AI-generated on behalf of Devon:".
+5. **Handle review threads.**
    - For unresolved review comments (human or bot): evaluate whether the concern is valid. If a fix is warranted, apply it per step 3 and reply on the thread saying where the fix is (the pushed commit, or the stacked PR).
    - **Bot comments (Copilot and similar) are your work, not the user's.** Never report one as "read the comment" or "address the feedback" in `next_action`. Read the code the comment points at, decide whether it is valid, then fix it (a real bug found in review is a critical fix on the PR branch), reply and resolve it, or reply with why it is invalid and resolve it.
    - **Outdated AI threads:** For a thread where `isOutdated` is true and `root_author` is a bot (github-copilot[bot], copilot-pull-request-reviewer[bot], and similar), **post a thread reply saying the comment is outdated** (the diff it refers to has since changed), then resolve the thread.
