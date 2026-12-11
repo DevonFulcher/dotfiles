@@ -16,9 +16,21 @@
 
 - Delegate non-trivial tasks to an addressable subagent. Give it a concrete
   deliverable; do not stop at delegating analysis when implementation is needed.
-- Split independent tracks across agents with clear, non-overlapping ownership.
+- Default to several agents, not one. When a task has two or more independent
+  tracks (a debugging question, a deployment, a data pull, a doc, a second
+  dataset), start one agent per track at the start, each with its own
+  deliverable and non-overlapping ownership of files, branches and namespaces.
   Keep tightly coupled work with one agent. For sustained work, get a plan before
   implementation and keep independent progress moving while agents work.
+- Check `ListAgents` before and while long work runs. If one agent is carrying
+  several independent tracks one after another, or an agent is blocked on
+  something another track could unblock, split the work and message the first
+  agent to narrow its scope. Never leave a single agent working through a serial
+  list while other tracks wait.
+- Name the owner of each file set, branch and cluster namespace in every brief,
+  tell agents not to edit what another owns, and have them message the owner
+  when they need a change. Report each agent's result as it arrives; don't wait
+  for the slowest one.
 - Track delegated work through completion. Review each agent's findings and diff
   against the request, repository guidance, and scoped checks before calling the
   work ready. Do not shelf a delegated task or claim results before they arrive.
