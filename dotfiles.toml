@@ -100,6 +100,10 @@ src = "home/.config/alacritty/alacritty.toml"
 dest = "~/.config/alacritty/alacritty.toml"
 
 [[link]]
+src = "home/.config/bd/config.yaml"
+dest = "~/.config/bd/config.yaml"
+
+[[link]]
 src = "home/.config/direnv/direnv.toml"
 dest = "~/.config/direnv/direnv.toml"
 

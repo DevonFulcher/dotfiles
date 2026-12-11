@@ -1,0 +1,4 @@
+metrics:
+    disabled: true
+    notice_shown: true
+no-git-ops: true
