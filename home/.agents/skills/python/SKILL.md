@@ -325,6 +325,29 @@ results = await asyncio.gather(*[fetch(item) for item in items])
   - tenacity for retries
 - Prefer `pathlib` over `str` and `os` for path and filesystem operations.
 
+## SQL
+- Keep SQL out of Python source. Put each statement in its own `.sql` file next to the module that runs it, read it with `pathlib`, and pass values as bound parameters, never by string formatting. Read the file once, as a class constant, so the query text is one named thing. Make sure the `.sql` files ship with the package (package data).
+- Statements built with a query builder or an ORM are not raw SQL strings and are not covered by this rule.
+
+Bad (a statement inside a method):
+```python
+class UserStore:
+  async def find(self, conn: Connection, user_id: int) -> Row | None:
+    cursor = await conn.execute("SELECT id, name FROM users WHERE id = %s", (user_id,))
+    return await cursor.fetchone()
+```
+
+Good (the statement is a file, read once):
+```python
+# find_user.sql holds: SELECT id, name FROM users WHERE id = %s
+class UserStore:
+  _FIND = Path(__file__).with_name("find_user.sql").read_text()
+
+  async def find(self, conn: Connection, user_id: int) -> Row | None:
+    cursor = await conn.execute(self._FIND, (user_id,))
+    return await cursor.fetchone()
+```
+
 ## Patterns to avoid
 - Do not rely on truthy/falsy resolution to distinguish a sentinel from a valid value. The two cases this rule covers:
   - Any union with `None` (e.g. `T | None`): compare with `is` / `is not None`, never `if x:`.
