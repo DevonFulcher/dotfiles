@@ -326,7 +326,7 @@ results = await asyncio.gather(*[fetch(item) for item in items])
 - Prefer `pathlib` over `str` and `os` for path and filesystem operations.
 
 ## SQL
-- Keep SQL out of Python source. Put each statement in its own `.sql` file next to the module that runs it, read it with `pathlib`, and pass values as bound parameters, never by string formatting. Read the file once, as a class constant, so the query text is one named thing. Make sure the `.sql` files ship with the package (package data).
+- Keep SQL out of Python source. Put each statement in its own `.sql` file in a `sql/` directory next to the module that runs it (`clients/sql/find_user.sql` for `clients/users.py`), never loose among the Python files. Read it with `pathlib`, and pass values as bound parameters, never by string formatting. Read the file once, as a class constant, so the query text is one named thing. Make sure the `.sql` files ship with the package (package data).
 - Statements built with a query builder or an ORM are not raw SQL strings and are not covered by this rule.
 
 Bad (a statement inside a method):
@@ -339,9 +339,9 @@ class UserStore:
 
 Good (the statement is a file, read once):
 ```python
-# find_user.sql holds: SELECT id, name FROM users WHERE id = %s
+# sql/find_user.sql holds: SELECT id, name FROM users WHERE id = %s
 class UserStore:
-  _FIND = Path(__file__).with_name("find_user.sql").read_text()
+  _FIND = Path(__file__).parent.joinpath("sql", "find_user.sql").read_text()
 
   async def find(self, conn: Connection, user_id: int) -> Row | None:
     cursor = await conn.execute(self._FIND, (user_id,))
